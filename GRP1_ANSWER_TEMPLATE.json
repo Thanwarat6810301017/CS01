@@ -1,0 +1,636 @@
+{
+  "group_id": "GRP1-06",
+  "members": [
+    {
+      "student_id": "6810301017",
+      "name": "น.ส. ธัญญ์วรัตน์ ทองสมบูรณ์",
+      "role": "Team Lead / Log Data Analyst / Report Writer"
+    },
+    {
+      "student_id": "6810301007",
+      "name": "น.ส. วิภาวี พรมสุข",
+      "role": "Quality Assurance (QA) / AI Grader Specialist / Report Writer"
+    },
+    {
+      "student_id": "6810301025",
+      "name": "น.ส. ภูริตรา ศรีบุตรตา",
+      "role": "Report Writer / Peer Reviewer"
+    },
+    {
+      "student_id": "6810301042",
+      "name": "น.ส. กรัณฑ์รัตน์ จิตกิจติจำรัส",
+      "role": "Report Writer / Peer Reviewer"
+    },
+    {
+      "student_id": "6810301011",
+      "name": "น.ส. ศุภนาถ ปิ๋วสวัสดิ์",
+      "role": "Report Writer / Peer Reviewer"
+    },
+    {
+      "student_id": "6810301016",
+      "name": "น.ส. พิชญธิดา พ่วงพิศ",
+      "role": "Report Writer / Peer Reviewer"
+    }
+  ],
+  "submission_date": "2026-12-02",
+  "log_source": "onedrive/log/ORG1-APP1/",
+  "total_risk_reports": 12,
+  "risk_list_file": "RiskList.md",
+  "risks": [
+    {
+      "code": "D-01",
+      "file": "risks/D-01.md",
+      "risk_name": "Unauthenticated Direct Access to Application Endpoints Resulting in Trust Boundary Exposure",
+      "series": "D",
+      "likelihood": 4,
+      "impact": 4,
+      "risk_score": 16,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "High",
+      "primary_category": "Trust Boundary & Access Control Failure",
+      "secondary_categories": [
+        "Authentication & Session Management Risk",
+        "Network & Traffic Behavior Risk",
+        "Data Exposure/Privacy Risk"
+      ],
+      "affected_component": [
+        "Firewall",
+        "Network",
+        "WAF",
+        "IIS",
+        "Application",
+        "Reverse Proxy"
+      ],
+      "control_table_rows": 8,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.20",
+          "8.22",
+          "8.5"
+        ],
+        "thai_law": [
+          "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (แก้ไขเพิ่มเติม พ.ศ. 2560) มาตรา 5, 7",
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562 มาตรา 44"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1190",
+          "MITRE ATT&CK T1133",
+          "CWE-284",
+          "CWE-668",
+          "OWASP ASVS V1"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 2,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "D-02",
+      "file": "risks/D-02.md",
+      "risk_name": "Exposure of Sensitive Identifiers in HTTP GET Query Parameters Resulting in Information Leakage and IDOR Risk",
+      "series": "D",
+      "likelihood": 4,
+      "impact": 4,
+      "risk_score": 16,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "High",
+      "primary_category": "Insecure Data Transmission & Parameter Exposure",
+      "secondary_categories": [
+        "Broken Object Level Authorization (IDOR Risk)",
+        "Sensitive Information in Logs",
+        "Client-Side Caching & Referer Leakage"
+      ],
+      "affected_component": [
+        "Application",
+        "IIS",
+        "Web Server",
+        "WAF",
+        "Reverse Proxy"
+      ],
+      "control_table_rows": 8,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.24",
+          "8.3",
+          "8.9"
+        ],
+        "thai_law": [
+          "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) มาตรา 37",
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562 มาตรา 44"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1592.002",
+          "MITRE ATT&CK T1078",
+          "CWE-598",
+          "CWE-639",
+          "CWE-200",
+          "OWASP Top 10 (2021) A01",
+          "OWASP ASVS V4"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 2,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "C-01",
+      "file": "risks/C-01.md",
+      "risk_name": "Ambiguous User Identity Recording in IIS Access Logs Resulting in Inability to Attribute Access to Payroll and Personnel Data",
+      "series": "C",
+      "likelihood": 4,
+      "impact": 3,
+      "risk_score": 12,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "Medium",
+      "primary_category": "Governance & Accountability Risk",
+      "secondary_categories": [
+        "Detection & Visibility (Logging+Configuration)",
+        "Data Exposure/Privacy Risk",
+        "Laws & Policies Issues"
+      ],
+      "affected_component": [
+        "IIS",
+        "Application",
+        "SOC",
+        "SIEM"
+      ],
+      "control_table_rows": 8,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.15",
+          "8.16",
+          "5.28",
+          "5.34"
+        ],
+        "thai_law": [
+          "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) มาตรา 37",
+          "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (แก้ไขเพิ่มเติม พ.ศ. 2560) มาตรา 26"
+        ],
+        "technical": [
+          "CWE-778",
+          "CWE-223",
+          "OWASP Top 10 (2021) A09",
+          "OWASP ASVS V7"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 3,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "C-02",
+      "file": "risks/C-02.md",
+      "risk_name": "Sensitive Identifiers Transmitted via HTTP GET Query String resulting in Exposure through Logs, Referer Headers and Browser History",
+      "series": "C",
+      "likelihood": 4,
+      "impact": 3,
+      "risk_score": 12,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "Medium",
+      "primary_category": "Information Disclosure & Technical Exposure Risk",
+      "secondary_categories": [
+        "Data Exposure/Privacy Risk",
+        "Application Access Control & ID-Based Authorization Risk",
+        "Detection & Visibility(Logging+Configuration)"
+      ],
+      "affected_component": [
+        "Application",
+        "IIS Web Server",
+        "WAF",
+        "Firewall"
+      ],
+      "control_table_rows": 9,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "5.34",
+          "8.3",
+          "8.11",
+          "8.15"
+        ],
+        "thai_law": [
+          "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 37"
+        ],
+        "technical": [
+          "OWASP Top 10:2021 A01",
+          "OWASP Top 10:2021 A04",
+          "OWASP ASVS 4.0 V8.3.1",
+          "CWE-598",
+          "CWE-532",
+          "CWE-639"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 2,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "F-01",
+      "file": "risks/F-01.md",
+      "risk_name": "Unhandled Application Exceptions on Salary and Report Export Endpoints Resulting in Information Disclosure Risk",
+      "series": "F",
+      "likelihood": 3,
+      "impact": 4,
+      "risk_score": 12,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "High",
+      "primary_category": "Information Disclosure & Technical Exposure Risk",
+      "secondary_categories": [
+        "Error-Based Exploitation",
+        "Insecure Application Configuration",
+        "Service Disruption & Availability Loss"
+      ],
+      "affected_component": [
+        "Application",
+        "IIS",
+        "WAF",
+        "Database"
+      ],
+      "control_table_rows": 8,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.26",
+          "8.28",
+          "8.16"
+        ],
+        "thai_law": [
+          "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) มาตรา 37",
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562 มาตรา 44"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1592",
+          "MITRE ATT&CK T1190",
+          "CWE-209",
+          "CWE-755",
+          "CWE-20",
+          "OWASP ASVS V7"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 2,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "B-02",
+      "file": "risks/B-02.md",
+      "risk_name": "Fixed-Interval Non-Human Localhost Calls to CommandServices.asmx with Uniform HTTP 303 Responses Resulting in Unverified Automation Outcome and Monitoring Blind Spot",
+      "series": "B",
+      "likelihood": 4,
+      "impact": 2,
+      "risk_score": 8,
+      "risk_level": "🟡 Medium",
+      "evidence_confidence": "Medium",
+      "primary_category": "Automation / Non‑Human Interaction Risk",
+      "secondary_categories": [
+        "Detection & Visibility (Logging+Configuration)",
+        "Legacy Technology Risk"
+      ],
+      "affected_component": [
+        "IIS",
+        "Application",
+        "Firewall",
+        "SIEM"
+      ],
+      "control_table_rows": 8,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.15",
+          "8.16",
+          "8.9",
+          "5.9"
+        ],
+        "thai_law": [
+          "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) มาตรา 37",
+          "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (แก้ไขเพิ่มเติม พ.ศ. 2560) มาตรา 26"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1053",
+          "CWE-754",
+          "CWE-306",
+          "OWASP Top 10 (2021) A09",
+          "OWASP ASVS V7"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 3,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "B-03",
+      "file": "risks/B-03.md",
+      "risk_name": "WebShell Deployment Leading to Remote Code Execution",
+      "series": "B",
+      "likelihood": 2,
+      "impact": 5,
+      "risk_score": 10,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "Low",
+      "primary_category": "Behavior",
+      "secondary_categories": [
+        "Application Security",
+        "Server Security / Remote Code Execution",
+        "Monitoring & Detection"
+      ],
+      "affected_component": [
+        "EDR / Antivirus / Server",
+        "Server / FIM",
+        "Web Application",
+        "Windows Server / NTFS",
+        "IIS / Web Server",
+        "Windows Server / SIEM",
+        "IIS / SIEM"
+      ],
+      "control_table_rows": 7,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Not Determined",
+      "references": {
+        "iso_27002": [
+          "8.7",
+          "8.9",
+          "8.15",
+          "8.16"
+        ],
+        "thai_law": [
+          "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 37"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1505.003",
+          "MITRE ATT&CK T1059",
+          "CWE-434",
+          "CWE-732",
+          "OWASP Top 10:2021 A05",
+          "OWASP File Upload Cheat Sheet"
+        ]
+      },
+      "recommendations_immediate": 4,
+      "recommendations_long_term": 4,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "T-01",
+      "file": "risks/T-01.md",
+      "risk_name": "Repeated Requests to Application Services and Staff Data Endpoints with Potential Operational and Data Access Risks",
+      "series": "T",
+      "likelihood": 4,
+      "impact": 3,
+      "risk_score": 12,
+      "risk_level": "🟠 High",
+      "evidence_confidence": "Medium",
+      "primary_category": "Behavioral/Temporal Anomalies",
+      "secondary_categories": [
+        "Automation / Non-Human Interaction Risk",
+        "Application Access Control & ID-Based Authorization Risk",
+        "Detection & Visibility (Logging + Configuration)"
+      ],
+      "affected_component": [
+        "IIS",
+        "WAF",
+        "Web Application",
+        "Identity Provider",
+        "SIEM"
+      ],
+      "control_table_rows": 7,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Not Determined",
+      "references": {
+        "iso_27002": [
+          "8.15",
+          "8.16",
+          "8.3"
+        ],
+        "thai_law": [
+          "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 37"
+        ],
+        "technical": [
+          "OWASP Top 10:2021 A01",
+          "OWASP ASVS V4"
+        ]
+      },
+      "recommendations_immediate": 4,
+      "recommendations_long_term": 3,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "D-04",
+      "file": "risks/D-04.md",
+      "risk_name": "External IP Direct Requests to Application and Staff Endpoints Without Observed Access Boundary",
+      "series": "D",
+      "likelihood": 3,
+      "impact": 3,
+      "risk_score": 9,
+      "risk_level": "🟡 Medium",
+      "evidence_confidence": "High",
+      "primary_category": "External Access & Boundary Exposure",
+      "secondary_categories": [
+        "Identity Visibility (User:-)",
+        "Data & Endpoint Sensitivity"
+      ],
+      "affected_component": [
+        "Firewall",
+        "Application",
+        "IIS",
+        "WAF"
+      ],
+      "control_table_rows": 7,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.20",
+          "8.15"
+        ],
+        "thai_law": [
+          "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (และที่แก้ไขเพิ่มเติม)",
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1190",
+          "OWASP Top 10 A01"
+        ]
+      },
+      "recommendations_immediate": 2,
+      "recommendations_long_term": 1,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "B-01",
+      "file": "risks/B-01.md",
+      "risk_name": "Absence of Observed Rate Limiting and Automated-Traffic Monitoring resulting in Undetected Failing Scheduled Requests and Unthrottled Request Bursts",
+      "series": "B",
+      "likelihood": 4,
+      "impact": 2,
+      "risk_score": 8,
+      "risk_level": "🟡 Medium",
+      "evidence_confidence": "Medium",
+      "primary_category": "Automation / Non‑Human Interaction Risk",
+      "secondary_categories": [
+        "Alerting & Incident Response Threshold Gap",
+        "Detection & Visibility(Logging+Configuration)",
+        "Insecure Application Configuration"
+      ],
+      "affected_component": [
+        "WAF",
+        "Application",
+        "IIS Web Server",
+        "Firewall"
+      ],
+      "control_table_rows": 8,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.15",
+          "8.16",
+          "8.20",
+          "8.9",
+          "8.5"
+        ],
+        "thai_law": [
+          "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (แก้ไขเพิ่มเติม พ.ศ. 2560) มาตรา 26",
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562",
+          "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 มาตรา 37"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1595",
+          "MITRE ATT&CK T1499",
+          "CWE-770",
+          "CWE-778",
+          "OWASP Top 10:2021 A09",
+          "OWASP API Security Top 10:2023 API4"
+        ]
+      },
+      "recommendations_immediate": 3,
+      "recommendations_long_term": 2,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "D-03",
+      "file": "risks/D-03.md",
+      "risk_name": "Application Resource Path Misconfiguration Causing Persistent HTTP 404 Errors and Internal Structure Exposure",
+      "series": "D",
+      "likelihood": 4,
+      "impact": 2,
+      "risk_score": 8,
+      "risk_level": "🟡 Medium",
+      "evidence_confidence": "High",
+      "primary_category": "Application & Web Server Misconfiguration",
+      "secondary_categories": [
+        "Logging & Monitoring Degradation (Log Noise)",
+        "Internal Path & Framework Disclosure",
+        "Availability & Resource Overhead"
+      ],
+      "affected_component": [
+        "Application",
+        "IIS",
+        "Web Server",
+        "SIEM"
+      ],
+      "control_table_rows": 7,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.9",
+          "8.15",
+          "8.29"
+        ],
+        "thai_law": [
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562 มาตรา 44"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1592",
+          "CWE-200",
+          "CWE-1188",
+          "OWASP Top 10 (2021) A05",
+          "OWASP ASVS V14"
+        ]
+      },
+      "recommendations_immediate": 2,
+      "recommendations_long_term": 2,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    },
+    {
+      "code": "F-02",
+      "file": "risks/F-02.md",
+      "risk_name": "High Volume of HTTP 404 Responses and Repeated Scheduled Requests Creating Log Noise and Resource Load",
+      "series": "F",
+      "likelihood": 4,
+      "impact": 2,
+      "risk_score": 8,
+      "risk_level": "🟡 Medium",
+      "evidence_confidence": "High",
+      "primary_category": "High-Frequency / 404 Request Volume & Log Noise",
+      "secondary_categories": [
+        "Resource & Handler Overhead",
+        "Detection Signal Dilution"
+      ],
+      "affected_component": [
+        "Application",
+        "IIS",
+        "WAF"
+      ],
+      "control_table_rows": 7,
+      "kill_chain_phases_covered": 7,
+      "gap_analysis_category": "Newly Identified Risk",
+      "references": {
+        "iso_27002": [
+          "8.16",
+          "8.9"
+        ],
+        "thai_law": [
+          "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (และที่แก้ไขเพิ่มเติม)",
+          "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2562"
+        ],
+        "technical": [
+          "MITRE ATT&CK T1595",
+          "OWASP Top 10"
+        ]
+      },
+      "recommendations_immediate": 2,
+      "recommendations_long_term": 1,
+      "fact_interpretation_separated": true,
+      "overclaiming_flags": []
+    }
+  ],
+  "self_assessment": {
+    "completeness_A": 2,
+    "report_quality_B": 6,
+    "technical_accuracy_C": 3,
+    "risk_list_quality_D": 2,
+    "references_E": 1,
+    "presentation_F": 1,
+    "total": 15,
+    "notes": "กลุ่ม GRP1-06 จัดทำรายงานความเสี่ยงครบ 12 รายการ (เกินเกณฑ์ขั้นต่ำ 10 รายการ) ครอบคลุมครบทั้ง 5 Series (D, B, C, F, T) หลักฐานทุกจุดตรวจสอบย้อนกลับกับไฟล์ IIS Log จริงใน ORG1-APP1 ครบ 10 ไฟล์ (20,819 บรรทัด) และแยก Observed Facts ออกจาก Security Interpretations อย่างเคร่งครัดโดยไม่ Overclaim"
+  },
+  "integrity_declaration": "ข้าพเจ้าขอรับรองว่างานนี้เป็นผลงานของกลุ่ม ไม่มีการคัดลอกจากกลุ่มอื่น และได้อ้างอิงแหล่งข้อมูลอย่างถูกต้อง",
+  "signed_by": [
+    "6810301017",
+    "6810301007",
+    "6810301025",
+    "6810301042",
+    "6810301011",
+    "6810301016"
+  ]
+}
