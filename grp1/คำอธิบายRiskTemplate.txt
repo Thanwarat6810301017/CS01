@@ -1,0 +1,224 @@
+# คำอธิบาย Risk analysis report template
+
+### 1. การตั้งชื่อความเสี่ยง
+
+แนะนำรูปแบบ:
+
+> **[Weakness/Behavior] resulting in [Security Impact]**
+
+ตัวอย่าง:
+- `URL-Based Session Exposure Leading to Session Hijacking Risk`
+- `High-Frequency Resource Enumeration and Data Exposure`
+- `Insufficient Logging Causing Attribution Limitations`
+
+ชื่อควรอธิบาย **สิ่งที่พบและผลกระทบ** โดยไม่สรุปเกินหลักฐาน เช่น ไม่ใช้คำว่า `Data Exfiltration` หากยืนยันได้เพียงการดาวน์โหลด แต่ยังไม่ทราบว่าไม่ได้รับอนุญาต
+
+### 1/A. รายงานในการเกณฑ์การประเมินความเสี่ยงดังนี้
+
+Risk Relvel = Likelihood (L) × Impact (I) 
+
+โดยใช้ระดับคะแนนตั้งแต่ 1–5 สำหรับทั้ง Likelihood และ Impact
+
+#### Likelihood (L) – ความน่าจะเป็นของการเกิดความเสี่ยง
+Likelihood ใช้ประเมิน “โอกาสหรือความเป็นไปได้” ที่พฤติกรรมหรือเหตุการณ์ความเสี่ยงจะเกิดขึ้นจริง หรือกำลังเกิดขึ้นอยู่แล้ว
+การประเมินพิจารณาจากปัจจัย เช่น:
+•	จำนวน evidence ที่ตรวจพบ
+•	persistence ของพฤติกรรม
+•	workflow continuity
+•	operational scale
+•	temporal continuity
+•	retrieval continuity
+•	repeatability ของ workflows
+•	trust exposure
+•	visibility limitations
+•	existence of active exploitation indicators
+
+ระดับ Likelihood
+Level	Description
+1	ต่ำมาก – แทบไม่มี evidence รองรับ
+2	ต่ำ – พบเพียง isolated indicators
+3	ปานกลาง – พบ evidence หลายส่วนแต่ยังไม่ต่อเนื่อง
+4	สูง – พบ persistence และ operational continuity ชัดเจน
+5	สูงมาก – พบ sustained behaviors, workflow continuity และ correlated operational findings จำนวนมาก
+
+#### Impact (I) – ระดับผลกระทบ
+
+Impact ใช้ประเมิน “ระดับผลกระทบ” หากความเสี่ยงเกิดขึ้นจริง หรือดำเนินต่อเนื่องภายในระบบ
+
+การประเมินพิจารณาจาก:
+•	ผลกระทบต่อ confidentiality
+•	ผลกระทบต่อ operational workflows
+•	workflow-scale exposure
+•	enterprise visibility degradation
+•	governance impact
+•	accountability impact
+•	legal / PDPA impact
+•	trust boundary degradation
+•	business process impact
+•	potential organizational impact
+
+**ระดับ Impact**
+Level	Description
+1	ผลกระทบต่ำมาก
+2	ผลกระทบจำกัดเฉพาะบางส่วน
+3	กระทบ operational workflows บางส่วน
+4	กระทบหลายระบบหรือหลาย workflows
+5	กระทบระดับองค์กร, governance, operational continuity หรือข้อมูลสำคัญจำนวนมาก
+
+#### Risk Rating (R) – ระดับความเสี่ยงรวม
+
+ค่าความเสี่ยงรวมคำนวณจาก:
+``L × I = R``
+
+และถูกจัดระดับดังนี้
+
+| Score	|	Risk Level |
+| --- | --- |  
+| 1–4	 | 🟢 ต่ำ (Low) |  
+| 5–9	 | 🟡 ปานกลาง (Medium) |  
+| 10–16	 | 🟠 สูง (High) |  
+| 17–25	 | 🔴 วิกฤติ (Critical) |  
+
+
+### 2. การเลือก Series
+
+| Series | ใช้เมื่อ |
+|---|---|
+| D | พบจุดอ่อนเชิงโครงสร้าง สถาปัตยกรรม Trust Boundary หรือ Visibility |
+| B | พบพฤติกรรมผิดปกติ Automation, Enumeration หรือ Workflow Chaining |
+| T | ประเด็นสำคัญอยู่ที่เวลา ความต่อเนื่อง Persistence หรือ Context |
+| F | Correlate หลักฐานจากหลายมิติแล้วเป็น Operational Finding |
+| C | เน้น Governance, Compliance, Accountability, PDPA หรือผลกระทบองค์กร |
+
+ความเสี่ยงหนึ่งรายการควรมี **Series หลักเพียงรายการเดียว** ส่วนความเชื่อมโยงกับ Series อื่นให้ระบุใน Analysis หรือ Related Risks
+
+### 2/1. หมวดหมู่ความเสี่ยง
+
+- แต่ละ risk ต้องมี primate category 1 และมี secondary 0 หรือมากกว่า 1 ได้
+- หากจำเป็นจริงๆ ก็เสนอให้เพิ่ม category ได้อีก
+- แบ่งเป็นกลุ่มได้ดังนี้:
+
+```
+Risk Domain
+	Identity & Authentication Risks
+	Authentication & Session Management Risk
+	Trust Boundary & Access Control Failure
+	Automation / Non‑Human Interaction Risk
+	Application Access Control & ID‑Based Authorization Risk
+	Business Logic Abuse Risk
+	Privileged Access Risk
+	Application Abuse / Automated Reconnaissance & Scraper Activity
+	Application & Session Logic Risks
+	Database & Data Store Security Risk
+	Injection & Untrusted Data Input Risk
+	Active Application Exploitation Risk (SQLi / Polyglot / LFI / Brute Force)
+	API & Integration Security Risk
+	Cryptographic & Secret Management Risk:
+	Broken Access Control
+	Information Disclosure & Technical Exposure Risk
+	System/OS-Level Execution Risk
+	Legacy Technology Risk
+	Internal Threat
+	Human Factor & Social Engineering Risk
+	Infrastructure Weakness
+	Client-Side & Frontend Security Risk
+	Insecure Application Configuration
+	Third-Party & Supply Chain Risk
+	Network & Traffic Behavior Risk
+Detection Capability
+	Detection & Visibility(Logging+Configuration)
+	Security Blindspot & Forensics Obstruction Risk
+	Alerting & Incident Response Threshold Gap
+	Behavioral/Temporal Anomalies
+Attack Reality
+	Contain Attack Evidence
+	Fuzzing & Evasion
+	Error-Based Exploitation
+	Automation & Workflow Replay
+	Brute-force & Auth-probing
+	Out-of-Band / Blind Exploitation
+	Correlation Issues
+Impact / Outcome
+	Post-Compromise Indicators
+	Service Disruption & Availability Loss
+	Resource Abuse
+	Enterprise Risk
+	Business Continuity & Resilience Risk
+	Systemic & Structural Compromise (SSC)
+	Data Exposure/Privacy Risk
+	Confidentiality Loss / Data Leakage
+	Governance & Accountability Risk
+	Laws & Policies Issues
+```
+
+### 3. Evidence Confidence
+
+| ระดับ | แนวทางใช้ |
+|---|---|
+| Low | หลักฐานจำกัด มีหลายคำอธิบายที่เป็นไปได้ |
+| Medium | มีหลักฐานหลายรายการสัมพันธ์กัน แต่ยังยืนยันเจตนาหรือผลสำเร็จไม่ได้ |
+| High | มีหลักฐานโดยตรง ต่อเนื่อง และ Correlate จากหลายแหล่ง |
+
+Evidence Confidence ไม่ใช่ Risk Level และไม่ควรใช้แทน Likelihood
+
+### 4. หลักการแยก Fact กับ Interpretation
+
+**Observed Fact:**
+> พบ `GET /Download/123.pdf` จำนวน 214 ครั้งจาก IP เดียวภายใน 60 วินาที และได้รับ HTTP 200 จำนวน 207 ครั้ง
+
+**Security Interpretation:**
+> รูปแบบดังกล่าวสอดคล้องกับ Automated Sequential Retrieval แต่ยังไม่สามารถยืนยันว่าเป็นการเข้าถึงโดยไม่ได้รับอนุญาต หากไม่มีข้อมูล Authentication และ Authorization ประกอบ
+
+หลีกเลี่ยงข้อความลักษณะ:
+> ผู้โจมตีขโมยเอกสารสำเร็จ
+
+เว้นแต่มีหลักฐานยืนยันทั้งตัวตน การไม่ได้รับอนุญาต และการได้รับข้อมูลสำเร็จ
+
+### 5. สถานะของ Control
+
+- **Failed:** มีหลักฐานว่า Control ควรหยุดเหตุการณ์ แต่เหตุการณ์ผ่านไปได้
+- **Partial:** Control ทำงานบางส่วน แต่ยังมีช่องว่าง
+- **Not Observed:** ไม่พบผลของ Control ในข้อมูลที่ตรวจสอบ
+- **Unknown:** ไม่มีข้อมูลเพียงพอสำหรับประเมิน
+
+การไม่มีฟิลด์ใน Log ไม่ควรถูกใช้ยืนยันโดยอัตโนมัติว่า Control ไม่มีอยู่
+
+### 6. Gap Analysis ที่อนุญาต
+
+| Category | ใช้เมื่อ |
+|---|---|
+| Newly Identified Risk | ไม่เคยมีความเสี่ยงนี้ใน Baseline |
+| Risk Reduction / Improvement | ความถี่ ขอบเขต หรือผลกระทบลดลง |
+| Unchanged Risk / Persistent Risk | ยังคงพบในระดับใกล้เคียงเดิม |
+| Risk Escalation / Deterioration | ความถี่ ขอบเขต หรือความรุนแรงเพิ่มขึ้น |
+| Improved Detection / Visibility | ตรวจพบได้ดีขึ้นจาก Log หรือเครื่องมือใหม่ |
+
+หากไม่มีรายงานรอบก่อน ให้ใช้ `Newly Identified Risk` และระบุ `Previous Baseline: -`
+
+### 7. Cyber Kill Chain
+
+ควรใช้สถานะ:
+- **Observed:** มีหลักฐานโดยตรง
+- **Indicated:** มีพฤติกรรมสอดคล้อง แต่ยังยืนยันไม่ได้
+- **Not Determined:** ข้อมูลไม่เพียงพอ
+- **Not related:** ถ้าไม่พบหลักฐานที่เกี่ยวข้องกับ phase นี้
+
+ใส่ทุก Phase 
+ไม่ควรบังคับให้พฤติกรรมปกติเป็นส่วนหนึ่งของ Attack Chain
+
+### 8. References
+
+ควรระบุรหัสพร้อมชื่อ เช่น:
+- `Thai laws` ระบุ มาตราที่เกี่ยวข้องด้วย, e.g.,
+	- พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์
+	- พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์
+	- พ.ร.บ. PDPA
+	- ระเบียบว่าด้วยความลับของราชการ
+- `ISO/IEC 27002:2022 Control`, with some brief text
+- `CWE-598 – Use of GET Request Method With Sensitive Query Strings`
+- `MITRE ATT&CK T1213 – Data from Information Repositories`
+- `OWASP ASVS V3 – Session Management`
+
+ควรเลือกเฉพาะ Reference ที่สัมพันธ์กับหลักฐานและข้อเสนอแนะจริง
+Thai Laws and ISO/IEC27002 are important here, please always refer to them is possible.
+
